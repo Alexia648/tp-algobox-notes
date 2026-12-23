@@ -1,10 +1,28 @@
 VARIABLES
   N EST_DU_TYPE NOMBRE
+  i EST_DU_TYPE NOMBRE
+  note EST_DU_TYPE NOMBRE
+  somme EST_DU_TYPE NOMBRE
   moyenne EST_DU_TYPE NOMBRE
 DEBUT_ALGORITHME
-  AFFICHER "Combien de notes ?"
+  somme PREND_LA_VALEUR 0
+  AFFICHER "Combien de notes (1 a 50) ?"
   LIRE N
-  moyenne PREND_LA_VALEUR 12
+  POUR i ALLANT_DE 1 A N
+    DEBUT_POUR
+    AFFICHER "Note : "
+    LIRE note
+    somme PREND_LA_VALEUR somme + note
+    FIN_POUR
+  moyenne PREND_LA_VALEUR somme / N
   AFFICHER "Moyenne : "
   AFFICHER moyenne
+  SI (moyenne >= 10) ALORS
+    DEBUT_SI
+    AFFICHER "Valide"
+    SINON
+      DEBUT_SINON
+      AFFICHER "Rattrapage"
+      FIN_SINON
+    FIN_SI
 FIN_ALGORITHME
